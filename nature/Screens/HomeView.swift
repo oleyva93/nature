@@ -109,7 +109,10 @@ struct HomeView: View {
                     Text(step.name).font(.display(.title3))
                     Text(detail).font(.subheadline).foregroundStyle(.secondary)
                 }
+                // On macOS this makes the content taller than the window and pushes the panel off screen.
+                #if os(iOS)
                 .fixedSize(horizontal: false, vertical: true)
+                #endif
                 Spacer(minLength: 8)
                 Button { withAnimation(.snappy) { selectedStep = nil } } label: {
                     Image(systemName: "xmark").font(.subheadline.bold()).foregroundStyle(.secondary)
