@@ -16,6 +16,7 @@ final class ProgressStore {
     private(set) var progress = StudyProgress()
     private(set) var syncState = SyncState.local
     let container: ModelContainer
+    var userID: String? { record?.userID }
 
     @ObservationIgnored private var record: LocalProgress?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
@@ -23,7 +24,7 @@ final class ProgressStore {
 
     private init() {
         do {
-            container = try ModelContainer(for: LocalProgress.self)
+            container = try ModelContainer(for: LocalProgress.self, CaseSave.self, FactMemory.self)
         } catch {
             fatalError("Could not open SwiftData: \(error)")
         }
@@ -85,6 +86,8 @@ final class ProgressStore {
     /// Erases progress on this device and in Clerk. The account and settings are kept.
     func reset() async {
         progress.reset()
+        deleteCaseSaves()
+        deleteFactMemories()
         progressDidChange()
         await sync()
         await NotificationScheduler.shared.reschedule(fromScratch: true)

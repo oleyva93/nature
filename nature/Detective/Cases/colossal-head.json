@@ -1,0 +1,866 @@
+{
+  "id": "colossal-head",
+  "title": "La cabeza que se esfumó",
+  "tagline": "Una cabeza olmeca de casi 20 toneladas desaparece en una noche. Sin grúas, sin huellas y sin testigos.",
+  "disclaimer": "El robo y los personajes son ficción. Los datos históricos son reales.",
+  "topic": "prehispanic",
+  "culprit": "lupe",
+  "deadline": 137,
+  "stops": [
+    {
+      "city": "villahermosa",
+      "arrival": [
+        {
+          "speaker": "flash",
+          "text": "Villahermosa, Tabasco. Anoche desapareció una cabeza colosal olmeca. Pesa casi 20 toneladas. No hay grúas, ni huellas de camión, ni testigos."
+        },
+        {
+          "speaker": "chief",
+          "text": "Detective, en el pedestal solo quedó una tarjeta con una luna. Es la firma de Catalina Luna. Alguien de su banda hizo el trabajo."
+        },
+        {
+          "speaker": "chief",
+          "text": "Tienes hasta el sábado a las 17 horas. Toca la lupa y empieza a preguntar."
+        }
+      ],
+      "testimonies": [
+        {
+          "place": "park",
+          "lines": [
+            "A medianoche la cabeza estaba ahí. Los olmecas la tallaron hace más de 2,500 años, y en una hora se la llevaron.",
+            "En el lodo quedaron troncos aplastados, uno tras otro, como rodillos. Y entre ellos, este papel con puntos, barras y una concha."
+          ],
+          "clues": [
+            {
+              "id": "logs",
+              "kind": "trick",
+              "title": "Troncos aplastados",
+              "text": "Alguien hizo rodar algo muy pesado sobre troncos.",
+              "symbol": "cylinder.split.1x2.fill"
+            },
+            {
+              "id": "maya-numbers",
+              "kind": "destination",
+              "title": "Un papel con números",
+              "text": "Un punto vale uno, una barra vale cinco y la concha vale cero. Así escribían los números los mayas.",
+              "symbol": "circle.grid.3x3.fill"
+            }
+          ]
+        },
+        {
+          "place": "dock",
+          "lines": [
+            "¿Una cabeza? No, detective. Pero anoche pasó una balsa hundida hasta el borde, cargada con algo enorme bajo una lona.",
+            "La guiaba alguien de pelo rojizo. Iba cantando, con toda calma, río arriba."
+          ],
+          "clues": [
+            {
+              "id": "raft",
+              "kind": "trick",
+              "title": "Una balsa muy cargada",
+              "text": "La cabeza salió de la ciudad por el río, no por carretera.",
+              "symbol": "water.waves"
+            },
+            {
+              "id": "red-hair",
+              "kind": "suspect",
+              "title": "Pelo rojizo",
+              "text": "El lanchero vio a alguien de pelo rojizo.",
+              "symbol": "person.crop.circle.badge.questionmark",
+              "trait": "hair",
+              "value": "Rojizo"
+            }
+          ]
+        },
+        {
+          "place": "market",
+          "lines": [
+            "¡Me quiso pagar el pozol con granos de cacao! Le dije que eso era moneda hace siglos, no ahora.",
+            "Luego preguntó el camino a la ciudad donde gobernó y fue enterrado el rey Pakal."
+          ],
+          "clues": [
+            {
+              "id": "pakal",
+              "kind": "destination",
+              "title": "La ciudad del rey Pakal",
+              "text": "El ladrón va a la ciudad donde gobernó y fue enterrado Pakal.",
+              "symbol": "crown.fill"
+            }
+          ],
+          "versions": [
+            {
+              "lines": [
+                "¡Me quiso pagar el pozol con granos de cacao! Le dije que eso era moneda hace siglos, no ahora.",
+                "Luego me preguntó por la tumba que Alberto Ruz encontró en 1952, escondida dentro de una pirámide en la selva de Chiapas."
+              ],
+              "clues": [
+                {
+                  "id": "ruz-tomb",
+                  "kind": "destination",
+                  "title": "Una tumba dentro de una pirámide",
+                  "text": "En 1952, Alberto Ruz encontró una tumba real escondida dentro del Templo de las Inscripciones. El ladrón va a esa ciudad maya.",
+                  "symbol": "building.columns.fill"
+                }
+              ]
+            },
+            {
+              "lines": [
+                "¡Me quiso pagar el pozol con granos de cacao! Le dije que eso era moneda hace siglos, no ahora.",
+                "Luego preguntó por la Reina Roja, una mujer maya enterrada cubierta de polvo rojo. Dijo que iba a verla a la selva."
+              ],
+              "clues": [
+                {
+                  "id": "red-queen",
+                  "kind": "destination",
+                  "title": "La Reina Roja",
+                  "text": "En 1994 se halló, junto al templo de Pakal, la tumba de una mujer maya cubierta de cinabrio rojo. Allá va el ladrón.",
+                  "symbol": "crown.fill"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "destinations": [
+        "palenque",
+        "chichen-itza",
+        "teotihuacan",
+        "tula"
+      ],
+      "hint": "El papel tenía números mayas, y Pakal no fue rey en cualquier ciudad maya: gobernó en la selva de Chiapas.",
+      "question": 23
+    },
+    {
+      "city": "palenque",
+      "arrival": [
+        {
+          "speaker": "narrator",
+          "text": "Palenque, en la selva de Chiapas. Tizne, el perro de la agencia, levanta las orejas y gruñe. El ladrón pasó por aquí."
+        },
+        {
+          "speaker": "chief",
+          "text": "¡Buen trabajo! Pakal gobernó Palenque en el siglo VII. Su tumba apareció en 1952, dentro del Templo de las Inscripciones."
+        }
+      ],
+      "testimonies": [
+        {
+          "place": "temple",
+          "lines": [
+            "Sí, pasó por aquí. No dejaba de ensayar pasos de danzón frente al Templo del Sol. Se nota que el baile es su vida.",
+            "Le conté que las grandes ciudades mayas como esta florecieron en el periodo Clásico. Ni me escuchó: seguía contando los pasos."
+          ],
+          "clues": [
+            {
+              "id": "dancer",
+              "kind": "suspect",
+              "title": "Le encanta el baile",
+              "text": "El guía vio a alguien ensayar danzón sin parar.",
+              "symbol": "music.note",
+              "trait": "hobby",
+              "value": "Baile"
+            },
+            {
+              "id": "classic",
+              "kind": "fact",
+              "title": "El esplendor maya",
+              "text": "Palenque y otras grandes ciudades mayas florecieron en el periodo Clásico.",
+              "symbol": "sun.max.fill"
+            }
+          ]
+        },
+        {
+          "place": "tower",
+          "lines": [
+            "Encontré esta soga de fibra, gruesa como mi brazo y recién usada. Con algo así se puede jalar un peso enorme.",
+            "¿Troncos, balsa y sogas? Es curioso. Muchos piensan que así movían los olmecas sus piedras gigantes."
+          ],
+          "clues": [
+            {
+              "id": "rope",
+              "kind": "trick",
+              "title": "Una soga gruesa",
+              "text": "Troncos, balsas y sogas: así se cree que los olmecas movían sus piedras. La banda copió el método.",
+              "symbol": "lasso"
+            }
+          ]
+        },
+        {
+          "place": "court",
+          "lines": [
+            "Me pidió un dibujo de unas figuras de piedra que parecen bailar. Aquí no están, le dije: son de los zapotecas.",
+            "Se puso feliz. Dijo que iría a su capital, en lo alto de un cerro, a conocer a los Danzantes."
+          ],
+          "clues": [
+            {
+              "id": "danzantes",
+              "kind": "destination",
+              "title": "Los Danzantes",
+              "text": "Busca unas figuras de piedra que parecen bailar, en la antigua capital de los zapotecas.",
+              "symbol": "figure.dance"
+            }
+          ],
+          "versions": [
+            {
+              "lines": [
+                "Me preguntó por una ciudad que los zapotecas construyeron hace unos 2,500 años en la cima de un cerro.",
+                "¡Dicen que le quitaron la punta al cerro y lo dejaron plano! Allá va, a la antigua capital zapoteca."
+              ],
+              "clues": [
+                {
+                  "id": "flattened-hill",
+                  "kind": "destination",
+                  "title": "Un cerro aplanado",
+                  "text": "Hacia el 500 a. C., los zapotecas aplanaron la cima de un cerro para levantar su capital. Allá va.",
+                  "symbol": "mountain.2.fill"
+                }
+              ]
+            },
+            {
+              "lines": [
+                "Quería ver unos muros cubiertos de grecas, hechas con miles de piedritas talladas y encajadas sin mezcla.",
+                "Le dije que esas grecas están en Mitla, en los valles de los zapotecas. Sacó un mapa de esos valles y se fue."
+              ],
+              "clues": [
+                {
+                  "id": "mitla-frets",
+                  "kind": "destination",
+                  "title": "Las grecas de Mitla",
+                  "text": "Las grecas de Mitla se hicieron con miles de piedras talladas, encajadas sin mezcla. Están en los valles zapotecas.",
+                  "symbol": "square.grid.3x3.fill"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "destinations": [
+        "oaxaca",
+        "teotihuacan",
+        "tula",
+        "chichen-itza"
+      ],
+      "hint": "Busca a los Danzantes. Están en Monte Albán, la capital de los zapotecas. ¿En qué estado vivían?",
+      "question": 69
+    },
+    {
+      "city": "oaxaca",
+      "arrival": [
+        {
+          "speaker": "narrator",
+          "text": "Oaxaca. En Monte Albán, frente a los Danzantes, el polvo aún flota en el aire: alguien bailó aquí hace unos minutos."
+        },
+        {
+          "speaker": "narrator",
+          "text": "En el suelo hay otra tarjeta con una luna. Detrás dice: «Muy bien, detective. Pero a partir de ahora, no creas todo lo que te cuenten»."
+        },
+        {
+          "speaker": "chief",
+          "text": "Monte Albán fue la capital de los zapotecas durante más de mil años. Y ojo: si un testigo contradice a los demás, desconfía."
+        }
+      ],
+      "testimonies": [
+        {
+          "place": "monte-alban",
+          "lines": [
+            "¡Bailaba frente a los Danzantes como si fuera una fiesta! Le dije que estas figuras tienen más de 2,000 años.",
+            "Luego preguntó si era cierto que los zapotecas tuvieron su propio barrio en una gran ciudad lejana, junto a la Calzada de los Muertos."
+          ],
+          "clues": [
+            {
+              "id": "zapotec-quarter",
+              "kind": "destination",
+              "title": "El barrio zapoteca",
+              "text": "En la gran ciudad de la Calzada de los Muertos vivió gente de Oaxaca, en su propio barrio. Allá va.",
+              "symbol": "house.fill"
+            }
+          ],
+          "versions": [
+            {
+              "lines": [
+                "¡Bailaba frente a los Danzantes como si fuera una fiesta! Le dije que estas figuras tienen más de 2,000 años.",
+                "Luego preguntó por una ciudad del centro de México que, hacia el año 500, tenía unos 100,000 habitantes."
+              ],
+              "clues": [
+                {
+                  "id": "great-city",
+                  "kind": "destination",
+                  "title": "Una de las más grandes del mundo",
+                  "text": "Hacia el año 500, la ciudad de las pirámides del Sol y de la Luna tenía unos 100,000 habitantes. Allá va.",
+                  "symbol": "person.3.fill"
+                }
+              ]
+            },
+            {
+              "lines": [
+                "¡Bailaba frente a los Danzantes como si fuera una fiesta! Le dije que estas figuras tienen más de 2,000 años.",
+                "Luego preguntó por una pirámide gigante con un túnel debajo, que lleva a una cueva. Lo encontraron en 1971."
+              ],
+              "clues": [
+                {
+                  "id": "sun-tunnel",
+                  "kind": "destination",
+                  "title": "Un túnel bajo la pirámide",
+                  "text": "En 1971 se encontró un túnel debajo de la Pirámide del Sol. El ladrón va a esa ciudad.",
+                  "symbol": "arrow.down.to.line.circle.fill"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "place": "goldsmith",
+          "lines": [
+            "Me preguntó por el tesoro de la Tumba 7. Lo descubrió Alfonso Caso aquí, en Monte Albán, en 1932: joyas de oro de los mixtecas.",
+            "También quería saber de una ciudad que los mexicas encontraron en ruinas y llamaron «lugar donde los hombres se convierten en dioses»."
+          ],
+          "clues": [
+            {
+              "id": "tomb-7",
+              "kind": "fact",
+              "title": "El tesoro de la Tumba 7",
+              "text": "Alfonso Caso lo halló en Monte Albán en 1932. Sus joyas de oro son obra de los mixtecas.",
+              "symbol": "sparkles"
+            },
+            {
+              "id": "city-of-gods",
+              "kind": "destination",
+              "title": "La ciudad de los dioses",
+              "text": "Busca la ciudad que los mexicas hallaron en ruinas y llamaron «lugar donde los hombres se convierten en dioses».",
+              "symbol": "building.columns.fill"
+            }
+          ]
+        },
+        {
+          "place": "market",
+          "lines": [
+            "Ese ladrón me compró un rebozo y me dijo que iba a Chichén Itzá, a ver el templo de Kukulkán.",
+            "«Allá nadie me buscará», dijo. Y se fue muy contento."
+          ],
+          "clues": [
+            {
+              "id": "kukulkan-lie",
+              "kind": "destination",
+              "title": "Rumbo a Chichén Itzá",
+              "text": "La tejedora dice que el ladrón iba al templo de Kukulkán.",
+              "symbol": "triangle.fill",
+              "correction": "La tejedora mintió: la guía y el orfebre hablaron de Teotihuacán. Si dos testigos coinciden y uno no, desconfía del que no."
+            }
+          ]
+        }
+      ],
+      "destinations": [
+        "teotihuacan",
+        "chichen-itza",
+        "tula",
+        "palenque"
+      ],
+      "hint": "Alguien te mintió en Oaxaca. Dos testigos hablaron de la ciudad de la Calzada de los Muertos, donde vivieron zapotecas en su propio barrio.",
+      "question": 30
+    },
+    {
+      "city": "teotihuacan",
+      "arrival": [
+        {
+          "speaker": "narrator",
+          "text": "Teotihuacán. Tizne corre por la Calzada de los Muertos y se detiene, gruñendo, frente a la Pirámide del Sol."
+        },
+        {
+          "speaker": "chief",
+          "text": "Vas bien, no te dejaste engañar. Los mexicas encontraron esta ciudad ya abandonada, siglos después de su esplendor, y le pusieron el nombre que hoy usamos."
+        }
+      ],
+      "testimonies": [
+        {
+          "place": "sun-pyramid",
+          "lines": [
+            "¡Claro que la vi! Subió corriendo hasta la cima de la Pirámide del Sol, la más grande de la ciudad.",
+            "Tenía el pelo negro, muy negro, peinado en trenzas. Le tomé una foto, pero salió movida."
+          ],
+          "clues": [
+            {
+              "id": "black-hair-lie",
+              "kind": "suspect",
+              "title": "Pelo negro",
+              "text": "El fotógrafo dice que vio a alguien de pelo negro.",
+              "symbol": "person.crop.circle.badge.questionmark",
+              "trait": "hair",
+              "value": "Negro",
+              "correction": "El fotógrafo mintió para proteger a la banda: el lanchero de Villahermosa y el guardia de Tula vieron pelo rojizo."
+            }
+          ]
+        },
+        {
+          "place": "avenue",
+          "lines": [
+            "Me compró una vasija y preguntó por unos guerreros de piedra que miden más de cuatro metros.",
+            "Le dije que los hicieron los toltecas y que están en su antigua capital, a pocas horas de aquí."
+          ],
+          "clues": [
+            {
+              "id": "stone-warriors",
+              "kind": "destination",
+              "title": "Guerreros de piedra",
+              "text": "El ladrón va a ver a los gigantes de piedra de los toltecas.",
+              "symbol": "figure.stand"
+            }
+          ],
+          "versions": [
+            {
+              "lines": [
+                "Me compró una vasija y dijo: «¡Qué obra tan tolteca!». Así llamaban los mexicas a lo que estaba muy bien hecho.",
+                "Dijo que iba a la ciudad de donde viene esa palabra, a pocas horas de aquí, en Hidalgo."
+              ],
+              "clues": [
+                {
+                  "id": "toltec-artists",
+                  "kind": "destination",
+                  "title": "Obra de toltecas",
+                  "text": "Para los mexicas, «tolteca» quería decir gran artista, por la gente de Tollan. El ladrón va a esa ciudad, en Hidalgo.",
+                  "symbol": "paintbrush.fill"
+                }
+              ]
+            },
+            {
+              "lines": [
+                "Me compró una vasija y preguntó por un muro con serpientes que se comen esqueletos.",
+                "Le dije que se llama coatepantli y que está en la antigua capital de los toltecas, a pocas horas de aquí."
+              ],
+              "clues": [
+                {
+                  "id": "serpent-wall",
+                  "kind": "destination",
+                  "title": "El muro de serpientes",
+                  "text": "El coatepantli, un muro con serpientes que devoran esqueletos, está en la antigua capital tolteca. Allá va.",
+                  "symbol": "lizard.fill"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "place": "citadel",
+          "lines": [
+            "En la Ciudadela, junto al templo de la Serpiente Emplumada, encontré barro de río y pétalos amarillos.",
+            "Alguien lavó aquí una lona enorme. Olía a flores."
+          ],
+          "clues": [
+            {
+              "id": "marigold",
+              "kind": "trick",
+              "title": "Pétalos de cempasúchil",
+              "text": "La banda está juntando flores. ¿Para qué querría flores un ladrón?",
+              "symbol": "camera.macro"
+            },
+            {
+              "id": "feathered-serpent",
+              "kind": "fact",
+              "title": "La Serpiente Emplumada",
+              "text": "Quetzalcóatl ya se veneraba en Teotihuacán. Su templo está en la Ciudadela.",
+              "symbol": "lizard.fill"
+            }
+          ]
+        }
+      ],
+      "destinations": [
+        "tula",
+        "oaxaca",
+        "chichen-itza",
+        "villahermosa"
+      ],
+      "hint": "Busca a los guerreros de piedra de los toltecas, los Atlantes. Están en su antigua capital, en Hidalgo.",
+      "question": 596
+    },
+    {
+      "city": "tula",
+      "arrival": [
+        {
+          "speaker": "narrator",
+          "text": "Tula, Hidalgo. Sobre la pirámide, los Atlantes miran al horizonte. Tizne olfatea una huella de barro y mueve la cola."
+        },
+        {
+          "speaker": "chief",
+          "text": "¡Excelente! Tula fue la capital de los toltecas. Cada Atlante mide más de cuatro metros y lleva en la mano un átlatl, un lanzadardos."
+        }
+      ],
+      "testimonies": [
+        {
+          "place": "atlantes",
+          "lines": [
+            "Anoche alguien trepó junto a los Atlantes. Con la luna se le veía el pelo rojizo, como cobre.",
+            "Me saludó con unos pasos de baile y bajó corriendo."
+          ],
+          "clues": [
+            {
+              "id": "copper-hair",
+              "kind": "suspect",
+              "title": "Pelo como cobre",
+              "text": "El guardia también vio a alguien de pelo rojizo.",
+              "symbol": "person.crop.circle.badge.questionmark",
+              "trait": "hair",
+              "value": "Rojizo"
+            }
+          ]
+        },
+        {
+          "place": "tzompantli",
+          "lines": [
+            "Aquí, en el tzompantli, se exhibían cráneos. La banda no vino a verlo: vino a esconder sus cosas.",
+            "Dejaron una soga, un tronco aplastado y un mapa de un gran lago con una isla en medio."
+          ],
+          "clues": [
+            {
+              "id": "island-city",
+              "kind": "destination",
+              "title": "La ciudad de la isla",
+              "text": "El mapa muestra la ciudad que los mexicas fundaron en 1325 sobre una isla del lago.",
+              "symbol": "map.fill"
+            }
+          ]
+        },
+        {
+          "place": "square",
+          "lines": [
+            "Me pidió un danzón y lo bailó entero, ¡sin equivocarse en un solo paso!",
+            "Dijo que iba a la gran ciudad donde, según la leyenda, los mexicas vieron un águila sobre un nopal."
+          ],
+          "clues": [
+            {
+              "id": "eagle-cactus",
+              "kind": "destination",
+              "title": "El águila y el nopal",
+              "text": "Según la leyenda, los mexicas fundaron su ciudad donde vieron un águila sobre un nopal.",
+              "symbol": "bird.fill"
+            }
+          ],
+          "versions": [
+            {
+              "lines": [
+                "Me pidió un danzón y lo bailó entero, ¡sin equivocarse en un solo paso!",
+                "Dijo que iba a una ciudad que estuvo en una isla, unida a tierra firme por calzadas como la del Tepeyac."
+              ],
+              "clues": [
+                {
+                  "id": "causeways",
+                  "kind": "destination",
+                  "title": "Calzadas sobre el lago",
+                  "text": "La capital mexica se unía a tierra firme con calzadas sobre el lago, como la del Tepeyac. Allá va.",
+                  "symbol": "road.lanes"
+                }
+              ]
+            },
+            {
+              "lines": [
+                "Me pidió un danzón y lo bailó entero, ¡sin equivocarse en un solo paso!",
+                "Preguntó por el acueducto de piedra que llevaba agua dulce desde Chapultepec hasta la ciudad de la isla."
+              ],
+              "clues": [
+                {
+                  "id": "chapultepec-aqueduct",
+                  "kind": "destination",
+                  "title": "Agua de Chapultepec",
+                  "text": "Un acueducto de piedra llevaba agua dulce desde Chapultepec hasta la capital de los mexicas. Allá va.",
+                  "symbol": "drop.fill"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "destinations": [
+        "mexico-city",
+        "teotihuacan",
+        "oaxaca",
+        "villahermosa"
+      ],
+      "hint": "El mapa mostraba una isla en un lago. Ahí fundaron los mexicas Tenochtitlán, en 1325. Hoy en ese lugar está la capital del país.",
+      "question": 42
+    },
+    {
+      "city": "mexico-city",
+      "arrival": [
+        {
+          "speaker": "narrator",
+          "text": "Ciudad de México, la antigua Tenochtitlán. Bajo sus calles todavía hay templos mexicas. Tizne jala la correa hacia el centro."
+        },
+        {
+          "speaker": "chief",
+          "text": "Ya casi la tienes, detective. Antes de entrar a su escondite, revisa tu orden de arresto en la computadora."
+        }
+      ],
+      "testimonies": [
+        {
+          "place": "templo-mayor",
+          "lines": [
+            "En 1978, unos trabajadores de la compañía de luz encontraron aquí una piedra enorme con la diosa Coyolxauhqui. Así reapareció el Templo Mayor.",
+            "Anoche alguien me preguntó dónde esconder una piedra muy grande. Le dije en broma: «Entre las flores de las chinampas»."
+          ],
+          "clues": [
+            {
+              "id": "coyolxauhqui",
+              "kind": "fact",
+              "title": "El Templo Mayor",
+              "text": "Reapareció en 1978, cuando unos trabajadores encontraron la piedra de la diosa Coyolxauhqui.",
+              "symbol": "building.columns.fill"
+            },
+            {
+              "id": "chinampas",
+              "kind": "destination",
+              "title": "Las chinampas",
+              "text": "Busca los campos de cultivo que los mexicas construían sobre el lago. Todavía existen al sur de la ciudad.",
+              "symbol": "leaf.fill"
+            }
+          ],
+          "versions": [
+            {
+              "lines": [
+                "En 1978, unos trabajadores de la compañía de luz encontraron aquí una piedra enorme con la diosa Coyolxauhqui. Así reapareció el Templo Mayor.",
+                "Anoche alguien me preguntó por el lugar cuyo nombre en náhuatl quiere decir «en el campo de flores». Ahí quiere esconder una piedra muy grande."
+              ],
+              "clues": [
+                {
+                  "id": "coyolxauhqui",
+                  "kind": "fact",
+                  "title": "El Templo Mayor",
+                  "text": "Reapareció en 1978, cuando unos trabajadores encontraron la piedra de la diosa Coyolxauhqui.",
+                  "symbol": "building.columns.fill"
+                },
+                {
+                  "id": "flower-field",
+                  "kind": "destination",
+                  "title": "El campo de flores",
+                  "text": "Busca el lugar del sur de la ciudad cuyo nombre en náhuatl quiere decir «en el campo de flores».",
+                  "symbol": "camera.macro"
+                }
+              ]
+            },
+            {
+              "lines": [
+                "En 1978, unos trabajadores de la compañía de luz encontraron aquí una piedra enorme con la diosa Coyolxauhqui. Así reapareció el Templo Mayor.",
+                "Anoche alguien me preguntó por unos canales del sur que la UNESCO declaró Patrimonio de la Humanidad en 1987, junto con este centro."
+              ],
+              "clues": [
+                {
+                  "id": "coyolxauhqui",
+                  "kind": "fact",
+                  "title": "El Templo Mayor",
+                  "text": "Reapareció en 1978, cuando unos trabajadores encontraron la piedra de la diosa Coyolxauhqui.",
+                  "symbol": "building.columns.fill"
+                },
+                {
+                  "id": "unesco-canals",
+                  "kind": "destination",
+                  "title": "Canales de la UNESCO",
+                  "text": "En 1987, la UNESCO declaró Patrimonio Mundial el centro de la ciudad y los canales del sur, con sus chinampas.",
+                  "symbol": "water.waves"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "place": "museum",
+          "lines": [
+            "La Piedra del Sol se encontró en 1790, bajo el Zócalo. Pesa unas 24 toneladas, ¡más que la cabeza que usted busca!",
+            "Alguien bailaba danzón frente a ella y se reía: «Si los mexicas movieron esto, yo también puedo»."
+          ],
+          "clues": [
+            {
+              "id": "sun-stone",
+              "kind": "fact",
+              "title": "La Piedra del Sol",
+              "text": "Se encontró en 1790 bajo el Zócalo y pesa unas 24 toneladas.",
+              "symbol": "sun.max.circle.fill"
+            }
+          ]
+        },
+        {
+          "place": "tlatelolco",
+          "lines": [
+            "Aquí estaba el gran mercado de los mexicas. Los españoles escribieron que nunca habían visto uno igual.",
+            "Alguien me compró todo el cempasúchil y preguntó dónde rentar una trajinera que aguante 20 toneladas."
+          ],
+          "clues": [
+            {
+              "id": "trajinera",
+              "kind": "trick",
+              "title": "Una trajinera muy fuerte",
+              "text": "La cabeza va a viajar por los canales, escondida bajo flores.",
+              "symbol": "ferry.fill"
+            }
+          ]
+        }
+      ],
+      "destinations": [
+        "xochimilco",
+        "teotihuacan",
+        "tula"
+      ],
+      "hint": "Las chinampas que construyeron los mexicas todavía existen al sur de la ciudad, en Xochimilco.",
+      "question": 63
+    },
+    {
+      "city": "xochimilco",
+      "arrival": [
+        {
+          "speaker": "narrator",
+          "text": "Xochimilco. Las trajineras de colores avanzan despacio entre las chinampas. Tizne no deja de gruñir."
+        },
+        {
+          "speaker": "chief",
+          "text": "Está aquí, detective. Elige bien dónde buscar: si te ve venir, huirá por los canales."
+        }
+      ],
+      "testimonies": [
+        {
+          "place": "landing",
+          "lines": [
+            "Hace una hora salió una trajinera hundida hasta el borde, cubierta de cempasúchil. Iba hacia las chinampas.",
+            "La guiaba alguien bailando danzón. ¡Bailando sobre el agua!"
+          ],
+          "clues": [
+            {
+              "id": "under-flowers",
+              "kind": "trick",
+              "title": "Escondida bajo flores",
+              "text": "Nadie sospecha de una trajinera llena de flores. Así esconde la cabeza.",
+              "symbol": "camera.macro.circle.fill"
+            }
+          ]
+        },
+        {
+          "place": "flower-market",
+          "lines": [
+            "Me pidieron flores para tapar «una piedra muy fea». ¡Qué grosería! Las cabezas olmecas son preciosas.",
+            "Se fueron hacia la chinampa del fondo, la del ahuejote enorme."
+          ],
+          "clues": [
+            {
+              "id": "chinampa",
+              "kind": "fact",
+              "title": "Las chinampas",
+              "text": "Se hacen con lodo y ramas sobre el agua. Los ahuejotes, unos árboles altos, sujetan sus orillas con las raíces.",
+              "symbol": "tree.fill"
+            }
+          ]
+        }
+      ],
+      "destinations": [],
+      "hideout": "chinampa"
+    }
+  ],
+  "finale": {
+    "villain": {
+      "name": "Catalina Luna",
+      "look": {
+        "hair": "gray",
+        "style": "long",
+        "extra": "moon"
+      }
+    },
+    "found": [
+      {
+        "speaker": "narrator",
+        "text": "Bajo el ahuejote se mece una trajinera cubierta de cempasúchil. Entre las flores asoma una enorme nariz de piedra."
+      },
+      {
+        "speaker": "culprit",
+        "text": "¡Detective! Llegó justo a tiempo para el último danzón."
+      },
+      {
+        "speaker": "narrator",
+        "text": "{culprit} salta a otra trajinera y empuja la pértiga. Tizne ladra. Corres por la orilla, de chinampa en chinampa."
+      }
+    ],
+    "arrest": [
+      {
+        "speaker": "narrator",
+        "text": "En el puente, dos policías le cierran el paso. Le muestras la orden de arresto: {culprit}, quedas detenida."
+      },
+      {
+        "speaker": "chief",
+        "text": "¡Lo lograste, detective! La cabeza colosal está a salvo."
+      }
+    ],
+    "noWarrant": [
+      {
+        "speaker": "narrator",
+        "text": "En el puente la alcanzas, pero los policías dudan: no traes orden de arresto."
+      },
+      {
+        "speaker": "culprit",
+        "text": "Sin orden no hay arresto. ¡Adiós, detective!"
+      },
+      {
+        "speaker": "chief",
+        "text": "Sin orden no podemos detenerla. Al menos recuperamos la cabeza."
+      }
+    ],
+    "wrongWarrant": [
+      {
+        "speaker": "narrator",
+        "text": "En el puente la alcanzas, pero tu orden es contra {warrant}. Mientras aclaras el error, la trajinera se pierde entre los canales."
+      },
+      {
+        "speaker": "chief",
+        "text": "Una mentira te despistó. Al menos recuperamos la cabeza."
+      }
+    ],
+    "riddle": {
+      "prompt": "Antes de que hable: ¿cómo crees que movió una cabeza de casi 20 toneladas?",
+      "answer": "Sobre troncos, jalada con sogas y en balsa por el río",
+      "distractors": [
+        "Con una grúa escondida en un camión",
+        "La partió en pedazos y la volvió a pegar"
+      ],
+      "explanation": "Así se cree que lo hacían los olmecas, que no tenían ruedas ni animales de carga. Tú juntaste las pruebas: troncos, balsa y soga."
+    },
+    "confession": [
+      {
+        "speaker": "culprit",
+        "text": "Los olmecas no tenían ruedas ni animales de carga, y aun así llevaron piedras como esta a más de 100 kilómetros. Yo solo los copié."
+      },
+      {
+        "speaker": "culprit",
+        "text": "Troncos para rodar, sogas para jalar y una balsa para el río. Y flores, para que nadie sospechara de una trajinera más."
+      }
+    ],
+    "appearance": [
+      {
+        "speaker": "narrator",
+        "text": "Alguien aplaude despacio desde otra trajinera, entre la niebla. Es una mujer de pelo plateado y rebozo oscuro. En el pecho lleva un broche con forma de luna."
+      },
+      {
+        "speaker": "villain",
+        "text": "Bravo, detective. Encontró la cabeza, y eso no lo había logrado nadie."
+      },
+      {
+        "speaker": "villain",
+        "text": "Quédese con ella. Yo voy por algo mejor: un códice que cuenta una historia que nadie conoce."
+      },
+      {
+        "speaker": "narrator",
+        "text": "La trajinera se pierde en la niebla. Cuando llegas a la orilla, solo queda una tarjeta con una luna."
+      }
+    ],
+    "epilogue": [
+      "La cabeza volvió al Parque-Museo La Venta, en Villahermosa. Ahí la llevó en 1958 el poeta Carlos Pellicer, junto con otras esculturas olmecas, para salvarlas: la búsqueda de petróleo amenazaba el sitio de La Venta."
+    ],
+    "promotion": "La Jefa Reyes te asciende: de Novato a Detective.",
+    "teaser": "Próximo caso: El códice que mentía."
+  },
+  "review": [
+    10,
+    7,
+    20,
+    2,
+    68,
+    70,
+    26,
+    31,
+    32,
+    36,
+    44,
+    57,
+    16
+  ]
+}

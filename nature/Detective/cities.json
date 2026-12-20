@@ -1,0 +1,66 @@
+[
+  {
+    "id": "villahermosa", "name": "Villahermosa", "state": "Tabasco", "latitude": 17.99, "longitude": -92.93, "label": "top",
+    "places": [
+      {"id": "park", "name": "Parque-Museo La Venta", "witness": "El velador", "look": {"hair": "gray", "style": "cap", "extra": "mustache"}, "photo": "photo-colossal-head", "idle": "Aquí ya no queda nada que ver, detective. Solo el pedestal vacío."},
+      {"id": "dock", "name": "El muelle del Grijalva", "witness": "El lanchero", "look": {"hair": "dark", "style": "hat"}, "photo": "photo-river", "idle": "El río amaneció tranquilo. Nadie nuevo ha pasado por aquí."},
+      {"id": "market", "name": "El mercado", "witness": "La vendedora de pozol", "look": {"hair": "dark", "style": "braids"}, "photo": "photo-market", "idle": "¿Un pozol para el camino? Es de cacao con maíz. Pero de ladrones no sé nada más."}
+    ]
+  },
+  {
+    "id": "palenque", "name": "Palenque", "state": "Chiapas", "latitude": 17.48, "longitude": -92.05, "label": "trailing",
+    "places": [
+      {"id": "temple", "name": "El Templo del Sol", "witness": "El guía", "look": {"hair": "dark", "style": "hat", "extra": "mustache"}, "photo": "photo-temple-sun", "idle": "Hoy solo han venido monos aulladores. Y hacen más ruido que cualquier ladrón."},
+      {"id": "tower", "name": "La torre del Palacio", "witness": "La arqueóloga", "look": {"hair": "dark", "style": "bun", "extra": "glasses"}, "photo": "photo-palace-tower", "idle": "Desde la torre se ve todo el valle. Nadie sospechoso, se lo aseguro."},
+      {"id": "court", "name": "El patio del Palacio", "witness": "El dibujante", "look": {"hair": "gray", "style": "short", "extra": "glasses"}, "photo": "photo-palace-court", "idle": "Llevo toda la mañana copiando glifos. No se ha acercado nadie."}
+    ]
+  },
+  {
+    "id": "oaxaca", "name": "Oaxaca", "state": "Oaxaca", "latitude": 17.06, "longitude": -96.72, "label": "bottom",
+    "places": [
+      {"id": "monte-alban", "name": "Monte Albán", "witness": "La guía", "look": {"hair": "dark", "style": "long"}, "idle": "¿Un ladrón con prisa? Aquí no. Monte Albán fue la capital de los zapotecas, y hoy está en calma.", "photo": "photo-monte-alban"},
+      {"id": "goldsmith", "name": "El taller del orfebre", "witness": "El orfebre", "look": {"hair": "gray", "style": "short", "extra": "mustache"}, "idle": "Nadie me ha ofrecido nada raro. Yo sigo con el oro, como los antiguos mixtecas."},
+      {"id": "market", "name": "El mercado", "witness": "La tejedora", "look": {"hair": "dark", "style": "braids"}, "idle": "No he visto a nadie así. Y por mi puesto pasa todo el mundo."}
+    ]
+  },
+  {
+    "id": "teotihuacan", "name": "Teotihuacán", "state": "Estado de México", "latitude": 19.69, "longitude": -98.84, "label": "trailing",
+    "places": [
+      {"id": "sun-pyramid", "name": "La Pirámide del Sol", "witness": "El fotógrafo", "look": {"hair": "dark", "style": "cap"}, "idle": "Llevo aquí desde el amanecer, frente a la Pirámide del Sol, y no vi a nadie sospechoso."},
+      {"id": "avenue", "name": "La Calzada de los Muertos", "witness": "La ceramista", "look": {"hair": "gray", "style": "bun"}, "idle": "Por la Calzada de los Muertos solo pasan turistas. Ningún ladrón.", "photo": "photo-teotihuacan-dig"},
+      {"id": "citadel", "name": "La Ciudadela", "witness": "El guardia", "look": {"hair": "dark", "style": "cap", "extra": "mustache"}, "idle": "Nada que reportar. Aquí solo vigila la Serpiente Emplumada, Quetzalcóatl.", "photo": "photo-teotihuacan-passage"}
+    ]
+  },
+  {
+    "id": "tula", "name": "Tula", "state": "Hidalgo", "latitude": 20.06, "longitude": -99.34, "label": "top",
+    "places": [
+      {"id": "atlantes", "name": "Los Atlantes", "witness": "El guardia", "look": {"hair": "dark", "style": "cap"}, "idle": "Los Atlantes son los guerreros de piedra de los toltecas. Son los únicos que he visto hoy."},
+      {"id": "tzompantli", "name": "El tzompantli", "witness": "La restauradora", "look": {"hair": "dark", "style": "bun", "extra": "glasses"}, "idle": "En este altar se exhibían cráneos. Da miedo, pero de su ladrón no sé nada."},
+      {"id": "square", "name": "La plaza", "witness": "El músico", "look": {"hair": "gray", "style": "hat"}, "idle": "Toco aquí todas las tardes. No ha venido nadie como el que busca."}
+    ]
+  },
+  {
+    "id": "chichen-itza", "name": "Chichén Itzá", "state": "Yucatán", "latitude": 20.68, "longitude": -88.57, "label": "top",
+    "places": [
+      {"id": "castle", "name": "El Castillo", "witness": "El guía", "look": {"hair": "dark", "style": "hat"}, "idle": "El Castillo es el templo de Kukulkán. Hoy ha subido menos gente que nunca: ¡nadie!"},
+      {"id": "cenote", "name": "El cenote", "witness": "La buza", "look": {"hair": "dark", "style": "short"}, "idle": "Ni en el agua ni fuera de ella. Aquí no ha estado su ladrón."},
+      {"id": "observatory", "name": "El Caracol", "witness": "El astrónomo", "look": {"hair": "gray", "style": "long", "extra": "glasses"}, "idle": "Los mayas fueron grandes astrónomos. Yo miro las estrellas igual que ellos, y no vi a nadie."}
+    ]
+  },
+  {
+    "id": "mexico-city", "name": "Ciudad de México", "state": "Ciudad de México", "latitude": 19.43, "longitude": -99.13, "label": "trailing",
+    "places": [
+      {"id": "templo-mayor", "name": "El Templo Mayor", "witness": "El arqueólogo", "look": {"hair": "gray", "style": "hat", "extra": "glasses"}, "idle": "Bajo esta ciudad sigue la antigua Tenochtitlán. Pero a su ladrón no lo he visto."},
+      {"id": "museum", "name": "La Piedra del Sol", "witness": "El custodio del museo", "look": {"hair": "dark", "style": "cap", "extra": "mustache"}, "photo": "photo-sun-stone", "idle": "Todo en orden en el museo. La Piedra del Sol sigue en su lugar."},
+      {"id": "tlatelolco", "name": "Tlatelolco", "witness": "La vendedora de flores", "look": {"hair": "dark", "style": "braids"}, "idle": "Aquí estaba el gran mercado de los mexicas. Hoy solo vendo flores, y nadie raro me ha comprado."}
+    ]
+  },
+  {
+    "id": "xochimilco", "name": "Xochimilco", "state": "Ciudad de México", "latitude": 19.26, "longitude": -99.1, "label": "bottom",
+    "places": [
+      {"id": "landing", "name": "El embarcadero", "witness": "El trajinero", "look": {"hair": "dark", "style": "hat", "extra": "mustache"}, "photo": "photo-xochimilco", "idle": "Las trajineras salen y entran como siempre. Nada fuera de lo normal."},
+      {"id": "flower-market", "name": "El mercado de flores", "witness": "La florista", "look": {"hair": "gray", "style": "bun"}, "photo": "photo-xochimilco", "idle": "¿Flores para el camino? De ladrones no sé nada."},
+      {"id": "chinampa", "name": "La chinampa del ahuejote", "witness": "La campesina", "look": {"hair": "dark", "style": "long"}, "photo": "photo-xochimilco", "idle": "Aquí solo crecen flores y verduras, como en tiempos de los mexicas."}
+    ]
+  }
+]

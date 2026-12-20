@@ -1,0 +1,17 @@
+[
+  { "id": "pancho", "name": "Pancho Bigotes", "look": { "hair": "dark", "style": "short", "extra": "mustache" },
+    "hair": "Negro", "hobby": "Futbol", "vehicle": "Camioneta", "feature": "Bigote enorme",
+    "bio": "Presume que su bigote tiene seguro contra robo." },
+  { "id": "rosa", "name": "Rosa Trenzas", "look": { "hair": "dark", "style": "braids" },
+    "hair": "Negro", "hobby": "Baile", "vehicle": "Moto", "feature": "Tatuaje",
+    "bio": "Nunca se suelta las trenzas. Nadie sabe qué esconde en ellas." },
+  { "id": "beto", "name": "Beto Guantes", "look": { "hair": "gray", "style": "short" },
+    "hair": "Canoso", "hobby": "Ajedrez", "vehicle": "Camioneta", "feature": "Guantes",
+    "bio": "Jamás ha dejado una huella. Tampoco una partida a medias." },
+  { "id": "lupe", "name": "Lupe Espejos", "look": { "hair": "red", "style": "long", "extra": "sunglasses" },
+    "hair": "Rojizo", "hobby": "Baile", "vehicle": "Lancha", "feature": "Lentes oscuros",
+    "bio": "Usa lentes oscuros hasta de noche. Dice que es por las estrellas." },
+  { "id": "chucho", "name": "Chucho Humo", "look": { "hair": "red", "style": "hat" },
+    "hair": "Rojizo", "hobby": "Futbol", "vehicle": "Moto", "feature": "Tatuaje",
+    "bio": "Aparece, roba y se esfuma. Siempre a tiempo para el partido." }
+]

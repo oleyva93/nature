@@ -1,208 +1,399 @@
 import SwiftUI
 
+/// A stage of Mexican history with its detective cases.
+struct GameStage: Identifiable {
+    enum Entry: Identifiable {
+        case playable(DetectiveCase)
+        case upcoming(title: String, tagline: String)
+
+        var id: String {
+            switch self {
+            case .playable(let detectiveCase): detectiveCase.id
+            case .upcoming(let title, _): title
+            }
+        }
+    }
+
+    let number: Int
+    let topic: Topic
+    let title: String
+    let pitch: String
+    let entries: [Entry]
+
+    var id: Int { number }
+    var isOpen: Bool { entries.contains { if case .playable = $0 { true } else { false } } }
+
+    static let all: [GameStage] = [
+        GameStage(
+            number: 1, topic: .prehispanic, title: "Robos en el México antiguo",
+            pitch: "Una banda se lleva tesoros de miles de años. Síguela entre pirámides, selvas y canales antes de que desaparezca.",
+            entries: CaseLibrary.all.filter { $0.topic == .prehispanic }.map(Entry.playable) + [
+                .upcoming(title: "El códice que mentía", tagline: "La tarjeta de la luna apareció otra vez, junto a un códice que nadie había visto."),
+            ]
+        ),
+        GameStage(
+            number: 2, topic: .colonial, title: "El oro de Moctezuma",
+            pitch: "Catalina Luna busca el tesoro que se perdió cuando cayó Tenochtitlan.",
+            entries: [.upcoming(title: "El tesoro de Moctezuma", tagline: "")]
+        ),
+        GameStage(
+            number: 3, topic: .independence, title: "La conspiración",
+            pitch: "Mensajes secretos, una corregidora y una campana. Alguien quiere cambiar la historia.",
+            entries: [.upcoming(title: "La campana que calló", tagline: "")]
+        ),
+    ]
+}
+
+/// Detective ranks, by cases solved.
+enum DetectiveRank {
+    static let names = ["Novato", "Detective", "Inspector", "Comisario", "Leyenda"]
+    static func name(_ solved: Int) -> String { names[min(solved, names.count - 1)] }
+    static func next(_ solved: Int) -> String? { solved + 1 < names.count ? names[solved + 1] : nil }
+}
+
 struct GamesView: View {
+    @Environment(ProgressStore.self) private var store
+    /// Saved games aren't observed: refreshed each time the screen shows.
+    @State private var saved: [String: CaseProgress] = [:]
+    @State private var memory: [String: MemoryCard] = [:]
+
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 14) {
-                    card("Contrarreloj", "Verdadero o falso: todas las que puedas en 60 segundos.",
-                            "timer", Color(hex: 0xE0521C)) { TimeTrialView() }
-                    card("Supervivencia", "Tienes 3 vidas. ¿Hasta dónde llega tu racha?",
-                            "heart.fill", Color(hex: 0x8048E8)) { SurvivalView() }
+                VStack(alignment: .leading, spacing: 36) {
+                    AgencyHeader(solved: solvedCount, learned: summary.learned, due: summary.due)
+                        .padding(.horizontal, 20)
+                    ForEach(GameStage.all) { stage in
+                        if stage.isOpen { openStage(stage) } else { LockedStage(stage: stage).padding(.horizontal, 20) }
+                    }
                 }
-                .padding()
-                .frame(maxWidth: 640)
+                .padding(.vertical, 12)
+                .frame(maxWidth: 760)
                 .frame(maxWidth: .infinity)
             }
             .background(Color.appBackground.ignoresSafeArea())
             .navigationTitle("Juegos")
+            .onAppear(perform: refresh)
         }
     }
 
-    private func card(
-        _ title: String, _ detail: String, _ symbol: String, _ color: Color,
-        @ViewBuilder destination: @escaping () -> some View
-    ) -> some View {
-        NavigationLink(destination: destination) {
-            VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: symbol).font(.system(size: 34, weight: .bold)).padding(.bottom, 44)
-                Text(title).font(.display(.title3))
-                Text(detail).font(.subheadline).multilineTextAlignment(.leading)
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(24)
-            .background {
-                color.overlay(alignment: .topTrailing) {
-                    Waves(color: .black.opacity(0.13), lineCount: 6, thickness: 10)
-                        .frame(width: 240, height: 240).offset(x: 70, y: -70)
-                }
-            }
-            .clipShape(.rect(cornerRadius: 32))
-            .contentShape(.rect(cornerRadius: 32))
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-struct TimeTrialView: View {
-    private struct Statement {
-        let question: Question
-        let text: String
-        var isTrue: Bool { text == question.answer }
-
-        init?() {
-            guard let p = QuestionBank.all.randomElement() else { return nil }
-            question = p
-            text = Bool.random() ? p.answer : (p.distractors.randomElement() ?? p.answer)
-        }
+    private var solvedCount: Int {
+        CaseLibrary.all.count { detectiveCase in (saved[detectiveCase.id]?.timesSolved(in: detectiveCase) ?? 0) > 0 }
     }
 
-    @Environment(ProgressStore.self) private var store
-    @State private var deadline: Date?
-    @State private var secondsLeft = 60
-    @State private var score = 0
-    @State private var statement = Statement()
-    @State private var lastWasCorrect: Bool?
-    @State private var hasPlayed = false
-
-    var body: some View {
-        VStack(spacing: 24) {
-            if deadline != nil, let statement {
-                HStack {
-                    Label("\(secondsLeft) s", systemImage: "timer")
-                    Spacer()
-                    Label("\(score)", systemImage: "bolt.fill")
-                }
-                .font(.title3.bold().monospacedDigit())
-                Spacer()
-                Text(statement.question.prompt)
-                    .font(.display(.title3)).minimumScaleFactor(0.5)
-                Text(statement.text).font(.title3)
-                    .padding(22).frame(maxWidth: .infinity)
-                    .card(26)
-                if let lastWasCorrect {
-                    HStack(spacing: 8) {
-                        SunMascot(mood: lastWasCorrect ? .happy : .sad).frame(width: 32, height: 32)
-                        Text(lastWasCorrect ? "¡Eso!" : "Fallaste la anterior").font(.subheadline.weight(.semibold))
-                    }
-                }
-                Spacer()
-                HStack(spacing: 12) {
-                    answerButton("Falso", .negative, false)
-                    answerButton("Verdadero", .positive, true)
-                }
-            } else {
-                Spacer()
-                SunMascot(mood: hasPlayed ? .happy : .normal, halo: [Color(hex: 0xE0521C), .gold], isAnimated: true)
-                    .frame(width: 180, height: 180)
-                Text(hasPlayed ? "\(score) aciertos" : "¿Verdadero o falso?").font(.display(.title))
-                Text("Tienes 60 segundos.").foregroundStyle(.secondary)
-                Button(hasPlayed ? "Jugar otra vez" : "Empezar", action: start)
-                    .buttonStyle(PillButtonStyle(color: Color(hex: 0xE0521C)))
-                Spacer()
-            }
-        }
-        .multilineTextAlignment(.center)
-        .padding()
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.appBackground.ignoresSafeArea())
-        .navigationTitle("Contrarreloj")
-        .task(id: deadline) {
-            guard let deadline else { return }
-            while !Task.isCancelled {
-                secondsLeft = max(0, Int(deadline.timeIntervalSinceNow.rounded(.up)))
-                if secondsLeft == 0 { self.deadline = nil; return }
-                try? await Task.sleep(for: .milliseconds(200))
-            }
-        }
+    private var summary: MemorySummary {
+        MemorySummary(facts: CaseLibrary.all.flatMap(\.facts), memory: memory)
     }
 
-    private func answerButton(_ title: String, _ color: Color, _ value: Bool) -> some View {
-        Button(title) { recordAnswer(value) }.buttonStyle(PillButtonStyle(color: color))
-    }
-
-    private func start() {
-        score = 0
-        lastWasCorrect = nil
-        secondsLeft = 60
-        hasPlayed = true
-        statement = Statement()
-        deadline = .now + 60
-    }
-
-    private func recordAnswer(_ value: Bool) {
-        guard let a = statement else { return }
-        let isCorrect = value == a.isTrue
-        if isCorrect { score += 1 }
-        lastWasCorrect = isCorrect
-        store.recordAnswer(a.question, isCorrect: isCorrect)
-        statement = Statement()
-    }
-}
-
-struct SurvivalView: View {
-    @Environment(ProgressStore.self) private var store
-    @State private var queue: [QuizItem] = []
-    @State private var selectedAnswer: String?
-    @State private var lives = 3
-    @State private var score = 0
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                HStack {
-                    HStack(spacing: 4) {
-                        ForEach(0..<3, id: \.self) { Image(systemName: $0 < lives ? "heart.fill" : "heart") }
-                    }
-                    .foregroundStyle(Color.mexicanPink)
-                    .accessibilityElement()
-                    .accessibilityLabel("\(lives) vidas")
-                    Spacer()
-                    Label("\(score)", systemImage: "bolt.fill")
-                }
-                .font(.title3.bold())
-                if lives == 0, selectedAnswer == nil {
-                    SunMascot(mood: .asleep, halo: [Color(hex: 0x8048E8), .gold], isAnimated: true)
-                        .frame(width: 180, height: 180).padding(.top, 40)
-                    Text("Llegaste a \(score)").font(.display(.title))
-                    Button("Jugar otra vez", action: start)
-                        .buttonStyle(PillButtonStyle(color: Color(hex: 0x8048E8)))
-                } else if let quizItem = queue.first {
-                    QuizOptionsView(quizItem: quizItem, selectedAnswer: selectedAnswer, revealsAnswer: true) { option in
-                        guard selectedAnswer == nil else { return }
-                        selectedAnswer = option
-                        let isCorrect = option == quizItem.question.answer
-                        if isCorrect { score += 1 } else { lives -= 1 }
-                        store.recordAnswer(quizItem.question, isCorrect: isCorrect)
-                    }
-                    if selectedAnswer != nil {
-                        Button("Continuar") {
-                            queue.removeFirst()
-                            selectedAnswer = nil
-                            if queue.isEmpty { queue = Self.makeQueue() }
+    private func openStage(_ stage: GameStage) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            StageHeader(stage: stage).padding(.horizontal, 20)
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 14) {
+                    ForEach(Array(stage.entries.enumerated()), id: \.element.id) { index, entry in
+                        Group {
+                            switch entry {
+                            case .playable(let detectiveCase):
+                                NavigationLink {
+                                    CaseFileView(detectiveCase: detectiveCase)
+                                } label: {
+                                    CaseCard(
+                                        detectiveCase: detectiveCase, number: index + 1, progress: saved[detectiveCase.id],
+                                        memory: MemorySummary(facts: detectiveCase.facts, memory: memory)
+                                    )
+                                }
+                                .buttonStyle(PressStyle())
+                            case .upcoming(let title, let tagline):
+                                UpcomingCard(title: title, tagline: tagline, number: index + 1, color: stage.topic.color)
+                            }
                         }
-                        .buttonStyle(PillButtonStyle(color: Color(hex: 0x8048E8)))
-                        .keyboardShortcut(.defaultAction)
+                        .containerRelativeFrame(.horizontal) { width, _ in min(width - 56, 400) }
                     }
                 }
+                .scrollTargetLayout()
             }
-            .padding()
-            .frame(maxWidth: 640)
-            .frame(maxWidth: .infinity)
+            .scrollTargetBehavior(.viewAligned)
+            .contentMargins(.horizontal, 20, for: .scrollContent)
+            .scrollIndicators(.hidden)
         }
-        .background(Color.appBackground.ignoresSafeArea())
-        .navigationTitle("Supervivencia")
-        .onAppear { if queue.isEmpty { start() } }
     }
 
-    private static func makeQueue() -> [QuizItem] { QuestionBank.all.shuffled().map { QuizItem($0) } }
+    private func refresh() {
+        saved = Dictionary(uniqueKeysWithValues: CaseLibrary.all.compactMap { c in store.caseProgress(for: c).map { (c.id, $0) } })
+        memory = store.memory()
+    }
+}
 
-    private func start() {
-        queue = Self.makeQueue()
-        selectedAnswer = nil
-        lives = 3
-        score = 0
+/// Rank and memory of the player at the agency.
+private struct AgencyHeader: View {
+    let solved: Int
+    let learned: Int
+    let due: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Scallop().fill(Color.gold)
+                    Image(systemName: "magnifyingglass").font(.system(size: 24, weight: .black)).foregroundStyle(Color.caseInk)
+                }
+                .frame(width: 58, height: 58)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("AGENCIA TECOLOTE").font(.caption.weight(.heavy)).tracking(1.6).foregroundStyle(Color.gold)
+                    Text(DetectiveRank.name(solved)).font(.display(.title))
+                }
+            }
+            if let next = DetectiveRank.next(solved) {
+                Text(solved == 0 ? "Resuelve tu primer caso para ascender a \(next)." : "Resuelve otro caso para ascender a \(next).")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            HStack(spacing: 10) {
+                stat("\(solved)", solved == 1 ? "caso resuelto" : "casos resueltos", "checkmark.seal.fill", .white)
+                stat("\(learned)", "datos en tu memoria", "brain.head.profile.fill", .white)
+                stat("\(due)", "por repasar", "bolt.fill", due > 0 ? .gold : .white)
+            }
+            if due > 0 {
+                Label("Tienes pistas por olvidarse. Vuelve a jugar un caso y saldrán primero.", systemImage: "bolt.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.caseInk)
+                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.gold, in: .rect(cornerRadius: 16))
+            }
+        }
+        .padding(20)
+        .background {
+            RoundedRectangle(cornerRadius: 30).fill(Color.surface)
+                .overlay(alignment: .topTrailing) {
+                    Waves(color: Color.gold.opacity(0.07), lineCount: 5, thickness: 8)
+                        .frame(width: 220, height: 220).offset(x: 80, y: -90)
+                }
+                .clipShape(.rect(cornerRadius: 30))
+        }
+    }
+
+    private func stat(_ value: String, _ title: String, _ symbol: String, _ color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: symbol).font(.footnote.bold()).foregroundStyle(color.opacity(0.8))
+            Text(value).font(.display(.title2)).monospacedDigit().foregroundStyle(color)
+            Text(title).font(.caption).foregroundStyle(.secondary).lineLimit(2, reservesSpace: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(Color.appBackground.opacity(0.6), in: .rect(cornerRadius: 18))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct StageHeader: View {
+    let stage: GameStage
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Text("ETAPA \(stage.number)").font(.caption.weight(.heavy)).tracking(1.6)
+                Text("·")
+                Label(stage.topic.name, systemImage: stage.topic.symbol).font(.caption.weight(.bold))
+            }
+            .foregroundStyle(stage.topic.color)
+            Text(stage.title).font(.display(.title2))
+            Text(stage.pitch).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Big poster of a case, like a game cover.
+private struct CaseCard: View {
+    let detectiveCase: DetectiveCase
+    let number: Int
+    let progress: CaseProgress?
+    let memory: MemorySummary
+
+    private var color: Color { detectiveCase.topic.color }
+    private var photo: String? { detectiveCase.stops.first.flatMap { CaseLibrary.city($0.city) }?.places.first?.photo }
+
+    var body: some View {
+        ScenePhoto(name: photo)
+            .overlay {
+                LinearGradient(stops: [
+                    .init(color: .black.opacity(0.35), location: 0),
+                    .init(color: .clear, location: 0.25),
+                    .init(color: .black.opacity(0.55), location: 0.55),
+                    .init(color: .black.opacity(0.92), location: 1),
+                ], startPoint: .top, endPoint: .bottom)
+            }
+            .overlay { content }
+            .frame(height: 440)
+            .clipShape(.rect(cornerRadius: 30))
+            .overlay { RoundedRectangle(cornerRadius: 30).strokeBorder(.white.opacity(0.1), lineWidth: 1) }
+            .shadow(color: color.opacity(0.3), radius: 22, y: 12)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Abre el expediente del caso")
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Chip(text: String(format: "CASO %02d", number), color: .white.opacity(0.18), textColor: .white)
+                Spacer()
+                status
+            }
+            Spacer()
+            Text(detectiveCase.title).font(.display(.title2)).foregroundStyle(.white)
+            Text(detectiveCase.tagline).font(.subheadline).foregroundStyle(.white.opacity(0.78)).lineLimit(3)
+            TrailDots(count: detectiveCase.stops.count, reached: reached, color: color).padding(.vertical, 4)
+            HStack(spacing: 14) {
+                Label("\(detectiveCase.stops.count) ciudades", systemImage: "map.fill")
+                Label("\(detectiveCase.deadline / 24) días", systemImage: "clock.fill")
+                Spacer()
+                Image(systemName: progress == nil ? "play.fill" : progress?.isFinished == true ? "arrow.clockwise" : "play.fill")
+                    .font(.title3.weight(.black))
+                    .foregroundStyle(.white)
+                    .frame(width: 56, height: 56)
+                    .background(color, in: .circle)
+                    .shadow(color: color.opacity(0.6), radius: 12)
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.white.opacity(0.85))
+        }
+        .padding(20)
+    }
+
+    /// Cities of the trail already reached.
+    private var reached: Int {
+        guard let progress else { return 0 }
+        return progress.isFinished ? detectiveCase.stops.count : progress.stop + 1
+    }
+
+    @ViewBuilder private var status: some View {
+        if let progress, progress.isFinished {
+            if memory.due > 0 {
+                Chip(text: "\(memory.due) POR REPASAR", symbol: "bolt.fill", color: .gold, textColor: .caseInk)
+            } else if progress.timesSolved(in: detectiveCase) > 0 {
+                Chip(text: "RESUELTO", symbol: "checkmark.seal.fill", color: Color(hex: 0x4E7A3A), textColor: .white)
+            } else {
+                Chip(text: "ESCAPÓ", symbol: "figure.run", color: .white.opacity(0.18), textColor: .white)
+            }
+        } else if let progress, let city = CaseLibrary.city(progress.city) {
+            Chip(text: city.name.uppercased(), symbol: "mappin", color: color, textColor: .white)
+        } else {
+            Chip(text: "NUEVO", color: color, textColor: .white)
+        }
+    }
+}
+
+/// A case that isn't written yet.
+private struct UpcomingCard: View {
+    let title: String
+    let tagline: String
+    let number: Int
+    let color: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Chip(text: String(format: "CASO %02d", number), color: .white.opacity(0.1), textColor: .secondary)
+                Spacer()
+                Chip(text: "PRÓXIMAMENTE", color: color.opacity(0.25), textColor: color)
+            }
+            Spacer()
+            ZStack {
+                Scallop().fill(color.opacity(0.14))
+                Image(systemName: "moon.fill").font(.system(size: 40, weight: .bold)).foregroundStyle(color.opacity(0.8))
+            }
+            .frame(width: 96, height: 96)
+            .frame(maxWidth: .infinity)
+            Spacer()
+            Text(title).font(.display(.title3)).foregroundStyle(.primary.opacity(0.85))
+            if !tagline.isEmpty {
+                Text(tagline).font(.subheadline).foregroundStyle(.secondary).lineLimit(3)
+            }
+        }
+        .padding(20)
+        .frame(height: 440)
+        .background {
+            RoundedRectangle(cornerRadius: 30).fill(Color.surface)
+                .overlay(alignment: .bottomTrailing) {
+                    Waves(color: color.opacity(0.08), lineCount: 6, thickness: 9).frame(width: 300, height: 300).offset(x: 110, y: 110)
+                }
+                .clipShape(.rect(cornerRadius: 30))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 30).strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 6])).foregroundStyle(color.opacity(0.35))
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A stage whose cases aren't out yet.
+private struct LockedStage: View {
+    let stage: GameStage
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Tile(symbol: "lock.fill", color: stage.topic.color, side: 56, isActive: false)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("ETAPA \(stage.number) · \(stage.topic.name.uppercased())")
+                    .font(.caption2.weight(.heavy)).tracking(1.2).foregroundStyle(stage.topic.color.opacity(0.85))
+                Text(stage.title).font(.display(.headline))
+                Text(stage.pitch).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .background(Color.surface.opacity(0.6), in: .rect(cornerRadius: 24))
+        .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(Color.outline.opacity(0.6), lineWidth: 1) }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue("Próximamente")
+    }
+}
+
+/// Cities of a case, filled up to the one reached.
+private struct TrailDots: View {
+    let count: Int
+    let reached: Int
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(0..<count, id: \.self) { i in
+                Circle()
+                    .fill(i < reached ? color : .white.opacity(0.25))
+                    .frame(width: 9, height: 9)
+                if i < count - 1 {
+                    Rectangle().fill(i + 1 < reached ? color : .white.opacity(0.2)).frame(height: 2)
+                }
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel("\(reached) de \(count) ciudades")
+    }
+}
+
+private struct Chip: View {
+    let text: String
+    var symbol: String?
+    let color: Color
+    let textColor: Color
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if let symbol { Image(systemName: symbol) }
+            Text(text).tracking(0.8)
+        }
+        .font(.caption2.weight(.heavy))
+        .foregroundStyle(textColor)
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background(color, in: .capsule)
+    }
+}
+
+/// Cards sink a little when pressed.
+private struct PressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.snappy(duration: 0.18), value: configuration.isPressed)
     }
 }

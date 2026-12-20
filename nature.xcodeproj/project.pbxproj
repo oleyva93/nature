@@ -20,6 +20,13 @@
 			remoteGlobalIDString = C87C700130D5F1D3007EE192;
 			remoteInfo = natureWidgets;
 		};
+		C87C800130D5F1D3007EE192 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C87C632F30D5F1D3007EE192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C87C633630D5F1D3007EE192;
+			remoteInfo = nature;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -37,6 +44,7 @@
 /* Begin PBXFileReference section */
 		C87C633730D5F1D3007EE192 /* nature.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = nature.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C87C700230D5F1D3007EE192 /* natureWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = natureWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C87C800230D5F1D3007EE192 /* natureTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = natureTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -55,6 +63,11 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		C87C800330D5F1D3007EE192 /* natureTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = natureTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,6 +83,11 @@
 			files = (
 			);
 		};
+		C87C800430D5F1D3007EE192 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -79,6 +97,7 @@
 				C87C633930D5F1D3007EE192 /* nature */,
 				C87C700730D5F1D3007EE192 /* Shared */,
 				C87C700630D5F1D3007EE192 /* natureWidgets */,
+				C87C800330D5F1D3007EE192 /* natureTests */,
 				C87C633830D5F1D3007EE192 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +107,7 @@
 			children = (
 				C87C633730D5F1D3007EE192 /* nature.app */,
 				C87C700230D5F1D3007EE192 /* natureWidgets.appex */,
+				C87C800230D5F1D3007EE192 /* natureTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -141,6 +161,27 @@
 			productReference = C87C700230D5F1D3007EE192 /* natureWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		C87C800730D5F1D3007EE192 /* natureTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C87C800930D5F1D3007EE192 /* Build configuration list for PBXNativeTarget "natureTests" */;
+			buildPhases = (
+				C87C800630D5F1D3007EE192 /* Sources */,
+				C87C800430D5F1D3007EE192 /* Frameworks */,
+				C87C800530D5F1D3007EE192 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C87C800830D5F1D3007EE192 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C87C800330D5F1D3007EE192 /* natureTests */,
+			);
+			name = natureTests;
+			productName = natureTests;
+			productReference = C87C800230D5F1D3007EE192 /* natureTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -153,6 +194,10 @@
 				TargetAttributes = {
 					C87C633630D5F1D3007EE192 = {
 						CreatedOnToolsVersion = 27.1;
+					};
+					C87C800730D5F1D3007EE192 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = C87C633630D5F1D3007EE192;
 					};
 				};
 			};
@@ -175,6 +220,7 @@
 			targets = (
 				C87C633630D5F1D3007EE192 /* nature */,
 				C87C700130D5F1D3007EE192 /* natureWidgets */,
+				C87C800730D5F1D3007EE192 /* natureTests */,
 			);
 		};
 /* End PBXProject section */
@@ -186,6 +232,11 @@
 			);
 		};
 		C87C700530D5F1D3007EE192 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		C87C800530D5F1D3007EE192 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -203,6 +254,11 @@
 			files = (
 			);
 		};
+		C87C800630D5F1D3007EE192 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -210,6 +266,11 @@
 			isa = PBXTargetDependency;
 			target = C87C700130D5F1D3007EE192 /* natureWidgets */;
 			targetProxy = C87C700930D5F1D3007EE192 /* PBXContainerItemProxy */;
+		};
+		C87C800830D5F1D3007EE192 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C87C633630D5F1D3007EE192 /* nature */;
+			targetProxy = C87C800130D5F1D3007EE192 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -492,6 +553,54 @@
 			};
 			name = Release;
 		};
+		C87C801030D5F1D3007EE192 /* Debug configuration for PBXNativeTarget "natureTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = K58UCP4K7C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oscarleyva.nature.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/nature.app/nature";
+				"TEST_HOST[sdk=macosx*]" = "$(BUILT_PRODUCTS_DIR)/nature.app/Contents/MacOS/nature";
+			};
+			name = Debug;
+		};
+		C87C801130D5F1D3007EE192 /* Release configuration for PBXNativeTarget "natureTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = K58UCP4K7C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oscarleyva.nature.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/nature.app/nature";
+				"TEST_HOST[sdk=macosx*]" = "$(BUILT_PRODUCTS_DIR)/nature.app/Contents/MacOS/nature";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -516,6 +625,14 @@
 			buildConfigurations = (
 				C87C700C30D5F1D3007EE192 /* Debug configuration for PBXNativeTarget "natureWidgets" */,
 				C87C700D30D5F1D3007EE192 /* Release configuration for PBXNativeTarget "natureWidgets" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		C87C800930D5F1D3007EE192 /* Build configuration list for PBXNativeTarget "natureTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C87C801030D5F1D3007EE192 /* Debug configuration for PBXNativeTarget "natureTests" */,
+				C87C801130D5F1D3007EE192 /* Release configuration for PBXNativeTarget "natureTests" */,
 			);
 			defaultConfigurationName = Release;
 		};
