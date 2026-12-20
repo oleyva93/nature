@@ -23,6 +23,8 @@ struct ScenePhoto: View {
                 }
             }
             .clipped()
+            // A filled photo is wider than its frame: without this, its hidden edges take taps meant for other views.
+            .contentShape(.rect)
             .accessibilityElement()
             .accessibilityLabel(name.flatMap(CaseLibrary.photo)?.caption ?? "Ilustración de una pirámide")
             .accessibilityAddTraits(.isImage)

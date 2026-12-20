@@ -13,7 +13,8 @@ struct CasePlayerView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
+            // Above the picture, so nothing drawn below can cover its buttons.
+            header.zIndex(1)
             GeometryReader { geo in
                 let isWide = geo.size.width > 700 && geo.size.width > geo.size.height
                 let layout = isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
@@ -126,6 +127,7 @@ private struct ScenePicture: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
+        .contentShape(.rect)
     }
 }
 
